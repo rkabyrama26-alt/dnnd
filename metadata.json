@@ -1,0 +1,6 @@
+{
+  "name": "نجم الشاشات — Android Native",
+  "description": "التحويل الكامل لتطبيق نجم الشاشات إلى تطبيق Android Native حقيقي بلغة Kotlin وتخطيطات XML ومشغل AndroidX Media3 ExoPlayer مع الحفاظ التام على التصميم والبيانات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

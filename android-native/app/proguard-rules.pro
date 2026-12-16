@@ -1,0 +1,4 @@
+-keep class com.screenstar.app.data.model.** { *; }
+-keepclassmembers class com.screenstar.app.data.model.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**

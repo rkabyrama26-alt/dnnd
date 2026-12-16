@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نجم الشاشات</string>
+    <string name="channels">قنوات</string>
+    <string name="series">مسلسلات</string>
+    <string name="schedule">جدول</string>
+    <string name="news">أخبار</string>
+    <string name="settings">إعدادات</string>
+    <string name="movies">أفلام</string>
+    <string name="all">الكل</string>
+    <string name="favorites">المفضلة</string>
+    <string name="search">بحث...</string>
+    <string name="loading">جاري تحميل...</string>
+    <string name="theme">الثيم</string>
+    <string name="player">المشغل</string>
+    <string name="language">اللغة</string>
+    <string name="technical_support">دعم فني</string>
+    <string name="quality">الجودة</string>
+    <string name="auto">تلقائي</string>
+    <string name="back">رجوع</string>
+</resources>

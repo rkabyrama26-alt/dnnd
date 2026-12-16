@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_base">
+
+    <!-- Radial Glow + Vertical Grid Background matching .bg::before & .bg::after -->
+    <com.screenstar.app.ui.view.GlowBackgroundView
+        android:id="@+id/glowBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Main Menu Container -->
+    <LinearLayout
+        android:id="@+id/mainMenuContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="15dp">
+
+        <ImageView
+            android:id="@+id/appLogoImage"
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:layout_marginBottom="18dp"
+            android:contentDescription="@string/app_name"
+            android:scaleType="fitCenter" />
+
+        <!-- Bento Grid (always LTR column ordering matching CSS .mm-grid direction: ltr) -->
+        <LinearLayout
+            android:id="@+id/bentoGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:layoutDirection="ltr"
+            android:orientation="horizontal">
+
+            <!-- Big Left Card: Channels (1.05fr) -->
+            <FrameLayout
+                android:id="@+id/cardChannels"
+                android:layout_width="0dp"
+                android:layout_height="244dp"
+                android:layout_marginEnd="16dp"
+                android:layout_weight="1.05"
+                android:background="@drawable/bg_mm_card"
+                android:clickable="true"
+                android:focusable="true">
+
+                <View
+                    android:id="@+id/glowCardChannels"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="22dp">
+
+                    <ImageView
+                        android:id="@+id/iconChannels"
+                        android:layout_width="76dp"
+                        android:layout_height="76dp"
+                        android:layout_marginBottom="10dp"
+                        android:contentDescription="@string/channels"
+                        android:src="@drawable/ic_menu_channels" />
+
+                    <TextView
+                        android:id="@+id/titleChannels"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/channels"
+                        android:textColor="@color/text_primary"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- Right Column (1.55fr) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.55"
+                android:orientation="vertical">
+
+                <!-- Top Row: Series + Schedule -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/cardSeries"
+                        android:layout_width="0dp"
+                        android:layout_height="128dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_mm_card"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/glowCardSeries"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="16dp">
+
+                            <ImageView
+                                android:id="@+id/iconSeries"
+                                android:layout_width="46dp"
+                                android:layout_height="46dp"
+                                android:layout_marginBottom="10dp"
+                                android:contentDescription="@string/series"
+                                android:src="@drawable/ic_menu_series" />
+
+                            <TextView
+                                android:id="@+id/titleSeries"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="@string/series"
+                                android:textColor="@color/text_primary"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/cardSchedule"
+                        android:layout_width="0dp"
+                        android:layout_height="128dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_mm_card"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/glowCardSchedule"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="16dp">
+
+                            <ImageView
+                                android:id="@+id/iconSchedule"
+                                android:layout_width="46dp"
+                                android:layout_height="46dp"
+                                android:layout_marginBottom="10dp"
+                                android:contentDescription="@string/schedule"
+                                android:src="@drawable/ic_menu_schedule" />
+
+                            <TextView
+                                android:id="@+id/titleSchedule"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="@string/schedule"
+                                android:textColor="@color/text_primary"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+
+                <!-- Bottom Row: News + Settings -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/cardNews"
+                        android:layout_width="0dp"
+                        android:layout_height="100dp"
+                        android:layout_marginEnd="16dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_mm_tile"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/glowCardNews"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="12dp">
+
+                            <ImageView
+                                android:id="@+id/iconNews"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:layout_marginBottom="8dp"
+                                android:contentDescription="@string/news"
+                                android:src="@drawable/ic_menu_news" />
+
+                            <TextView
+                                android:id="@+id/titleNews"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="@string/news"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/cardSettings"
+                        android:layout_width="0dp"
+                        android:layout_height="100dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_mm_tile"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/glowCardSettings"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingHorizontal="8dp"
+                            android:paddingVertical="12dp">
+
+                            <ImageView
+                                android:id="@+id/iconSettings"
+                                android:layout_width="32dp"
+                                android:layout_height="32dp"
+                                android:layout_marginBottom="8dp"
+                                android:contentDescription="@string/settings"
+                                android:src="@drawable/ic_menu_settings" />
+
+                            <TextView
+                                android:id="@+id/titleSettings"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                android:text="@string/settings"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Native View Overlays -->
+    <include
+        android:id="@+id/channelsView"
+        layout="@layout/view_channels"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/scheduleView"
+        layout="@layout/view_schedule"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/newsView"
+        layout="@layout/view_news"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/vodView"
+        layout="@layout/view_vod"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/episodesView"
+        layout="@layout/view_episodes"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/vodPlayerView"
+        layout="@layout/view_vod_player"
+        android:visibility="gone" />
+
+    <include
+        android:id="@+id/settingsView"
+        layout="@layout/view_settings"
+        android:visibility="gone" />
+
+    <!-- Fullscreen Player Container -->
+    <FrameLayout
+        android:id="@+id/fullscreenPlayerHost"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="gone" />
+
+</FrameLayout>

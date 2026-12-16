@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_base">#050507</color>
+    <color name="overlay_bg">#E0060608</color>
+    <color name="card_top">#17171B</color>
+    <color name="card_bottom">#0A0A0D</color>
+    <color name="card_border">#12FFFFFF</color>
+    <color name="card_glass">#0FFFFFFF</color>
+    <color name="modal_bg">#F5121216</color>
+    <color name="sidebar_bg">#730A0A0C</color>
+
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_light">#E8E8EA</color>
+    <color name="text_muted">#9A9A9A</color>
+    <color name="text_dim">#6D6D6D</color>
+    <color name="text_tab_inactive">#8B8B8B</color>
+    <color name="text_error">#FF7777</color>
+    <color name="rating_gold">#FFD54F</color>
+
+    <!-- Default Theme (Red -> Orange) -->
+    <color name="accent_default_1">#FF3B3B</color>
+    <color name="accent_default_2">#FF9A3D</color>
+
+    <!-- Green Theme -->
+    <color name="accent_green_1">#00C853</color>
+    <color name="accent_green_2">#69F0AE</color>
+
+    <!-- Gold Theme -->
+    <color name="accent_gold_1">#FFD700</color>
+    <color name="accent_gold_2">#FFB300</color>
+
+    <!-- Social Colors -->
+    <color name="telegram_blue">#29A1D9</color>
+    <color name="youtube_red">#FF0000</color>
+    <color name="email_red">#EA4335</color>
+    <color name="external_green">#69F0AE</color>
+</resources>
