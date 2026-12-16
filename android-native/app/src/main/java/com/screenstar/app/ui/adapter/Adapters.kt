@@ -278,6 +278,7 @@ class NewsAdapter : RecyclerView.Adapter<NewsAdapter.VH>() {
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = items[position]
+        holder.itemView.clipToOutline = true
         holder.title.text = item.title
         holder.desc.text = item.description
         holder.desc.visibility = if (item.description.isBlank()) View.GONE else View.VISIBLE
@@ -343,6 +344,7 @@ class VodAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = items[position]
+        holder.itemView.clipToOutline = true
         val density = holder.itemView.resources.displayMetrics.density
         val isMovie = item.type == "movie"
 

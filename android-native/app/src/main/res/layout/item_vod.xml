@@ -6,7 +6,6 @@
     android:layout_margin="6dp"
     android:background="@drawable/bg_vod_card"
     android:clickable="true"
-    android:clipToOutline="true"
     android:focusable="true">
 
     <FrameLayout

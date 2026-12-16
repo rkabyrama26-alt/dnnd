@@ -38,7 +38,7 @@ export function categorizeAndroidFile(relativePath: string): {
   }
   if (
     relativePath.includes('/res/drawable/') ||
-    relativePath.includes('/res/values/') ||
+    relativePath.includes('/res/values') ||
     relativePath.includes('/res/mipmap') ||
     relativePath.includes('/res/xml/')
   ) {

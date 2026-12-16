@@ -160,14 +160,56 @@ test('repository root is configured for GitHub Pages subpath and root Android AP
   const repoRoot = path.resolve(ANDROID_ROOT, '..');
   const viteCfg = fs.readFileSync(path.join(repoRoot, 'vite.config.ts'), 'utf8');
   assert.ok(viteCfg.includes("base: './'"), "vite.config.ts must use base: './' for GitHub Pages");
+  assert.ok(fs.existsSync(path.join(repoRoot, '.nojekyll')), 'Missing .nojekyll at repo root');
 
   const pagesWorkflow = fs.readFileSync(path.join(repoRoot, '.github/workflows/deploy-pages.yml'), 'utf8');
+  assert.ok(pagesWorkflow.includes('--legacy-peer-deps'), 'deploy-pages.yml must pass --legacy-peer-deps');
   assert.ok(pagesWorkflow.includes('npm run build'));
   assert.ok(pagesWorkflow.includes('actions/deploy-pages@v4'));
   assert.ok(!pagesWorkflow.includes('npm ci'), 'Avoid npm ci since repository uses bun.lock without package-lock.json');
 
-  const apkWorkflow = fs.readFileSync(path.join(repoRoot, '.github/workflows/build-android-apk.yml'), 'utf8');
-  assert.ok(apkWorkflow.includes('working-directory: ./android-native'));
-  assert.ok(apkWorkflow.includes('assembleDebug'));
+  for (const wfPath of [
+    path.join(repoRoot, '.github/workflows/build-android-apk.yml'),
+    path.join(ANDROID_ROOT, '.github/workflows/build-apk.yml'),
+  ]) {
+    const wf = fs.readFileSync(wfPath, 'utf8');
+    assert.ok(wf.includes('android-actions/setup-android@v3'), `${wfPath} must setup Android SDK`);
+    assert.ok(wf.includes('platforms;android-35'), `${wfPath} must install android-35 platform`);
+    assert.ok(wf.includes('assembleDebug'), `${wfPath} must run assembleDebug`);
+  }
+
+  const baseThemes = fs.readFileSync(
+    path.join(ANDROID_ROOT, 'app/src/main/res/values/themes.xml'),
+    'utf8'
+  );
+  assert.ok(
+    !baseThemes.includes('windowLayoutInDisplayCutoutMode'),
+    'values/themes.xml must not use API 28+ windowLayoutInDisplayCutoutMode directly'
+  );
+
+  const v28Themes = fs.readFileSync(
+    path.join(ANDROID_ROOT, 'app/src/main/res/values-v28/themes.xml'),
+    'utf8'
+  );
+  assert.ok(
+    v28Themes.includes('windowLayoutInDisplayCutoutMode'),
+    'values-v28/themes.xml must define windowLayoutInDisplayCutoutMode'
+  );
+
+  assert.ok(
+    fs.existsSync(path.join(ANDROID_ROOT, 'app/src/main/res/mipmap-anydpi/ic_launcher.xml')),
+    'Missing pre-API 26 fallback mipmap-anydpi/ic_launcher.xml'
+  );
+
+  for (const layoutName of ['item_vod.xml', 'item_news.xml']) {
+    const xml = fs.readFileSync(
+      path.join(ANDROID_ROOT, 'app/src/main/res/layout', layoutName),
+      'utf8'
+    );
+    assert.ok(
+      !xml.includes('android:clipToOutline'),
+      `${layoutName} must not use API 31+ android:clipToOutline XML attribute`
+    );
+  }
 });
 
