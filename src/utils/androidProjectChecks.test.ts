@@ -155,3 +155,19 @@ test('PlayerOverlayController, SettingsDialogs, Adapters, and MainActivity IDs m
     assert.ok(dialogThemeIds.has(id), `dialog_theme.xml missing @+id/${id}`);
   }
 });
+
+test('repository root is configured for GitHub Pages subpath and root Android APK CI', () => {
+  const repoRoot = path.resolve(ANDROID_ROOT, '..');
+  const viteCfg = fs.readFileSync(path.join(repoRoot, 'vite.config.ts'), 'utf8');
+  assert.ok(viteCfg.includes("base: './'"), "vite.config.ts must use base: './' for GitHub Pages");
+
+  const pagesWorkflow = fs.readFileSync(path.join(repoRoot, '.github/workflows/deploy-pages.yml'), 'utf8');
+  assert.ok(pagesWorkflow.includes('npm run build'));
+  assert.ok(pagesWorkflow.includes('actions/deploy-pages@v4'));
+  assert.ok(!pagesWorkflow.includes('npm ci'), 'Avoid npm ci since repository uses bun.lock without package-lock.json');
+
+  const apkWorkflow = fs.readFileSync(path.join(repoRoot, '.github/workflows/build-android-apk.yml'), 'utf8');
+  assert.ok(apkWorkflow.includes('working-directory: ./android-native'));
+  assert.ok(apkWorkflow.includes('assembleDebug'));
+});
+
